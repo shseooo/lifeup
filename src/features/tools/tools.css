@@ -1,0 +1,13 @@
+.tool-run { justify-items: center; text-align: center; }
+.tool-run h1 { text-align: center; }
+.tool-clock { font-size: 3.25rem; font-variant-numeric: tabular-nums; }
+.tool-circle {
+  width: 10rem;
+  height: 10rem;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--moss);
+  transition: transform 0.25s linear;
+}
+.tool-phase { font-size: 1.25rem; }
+.tool-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }

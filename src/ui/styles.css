@@ -1,0 +1,79 @@
+/* Birch and heartwood: cool pale bark, pine ink, ochre growth, moss for done. */
+:root {
+  --birch: #e6ece8;
+  --sheet: #f6f9f7;
+  --line: #c3cfc8;
+  --pine: #17332d;
+  --lichen: #51675f;
+  --heartwood: #c98a1b;
+  --moss: #2f6b4b;
+  --scar: #a5402d;
+  --display: 'Hahmlet Variable', 'Apple SD Gothic Neo', serif;
+  --body: 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--birch);
+  color: var(--pine);
+  font: 400 1rem/1.55 var(--body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, .display { font-family: var(--display); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--heartwood); outline-offset: 2px; }
+
+/* Headings only receive focus from code, to move screen readers to a new step. */
+h1:focus { outline: none; }
+
+.screen { max-width: 34rem; margin: 0 auto; padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem calc(6.5rem + env(safe-area-inset-bottom)); }
+.stack { display: grid; gap: 1rem; }
+.stack-lg { display: grid; gap: 2rem; }
+.row { display: flex; align-items: center; gap: 0.75rem; }
+.between { justify-content: space-between; }
+.wrap { flex-wrap: wrap; }
+.muted { color: var(--lichen); }
+.small { font-size: 0.875rem; }
+.error { color: var(--scar); }
+
+.btn { min-height: 3rem; padding: 0.6rem 1.25rem; border: 0; border-radius: 0.75rem; background: var(--pine); color: var(--sheet); font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-quiet { background: transparent; color: var(--pine); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn-danger { background: transparent; color: var(--scar); box-shadow: inset 0 0 0 1.5px var(--scar); }
+.btn-text { min-height: 2.75rem; padding: 0 0.25rem; border: 0; background: none; color: var(--pine); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.btn-wide { width: 100%; }
+
+.field { display: grid; gap: 0.4rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.field > label, .field > legend { font-weight: 600; padding: 0; }
+.input { width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; border: 1.5px solid var(--line); border-radius: 0.6rem; background: var(--sheet); }
+textarea.input { min-height: 10rem; resize: vertical; }
+
+/* Toggle chip: <button class="chip" aria-pressed="true|false"> */
+.chip { min-height: 2.75rem; min-width: 2.75rem; padding: 0 0.9rem; border: 1.5px solid var(--line); border-radius: 2rem; background: transparent; cursor: pointer; }
+.chip[aria-pressed='true'] { background: var(--pine); border-color: var(--pine); color: var(--sheet); }
+
+.bar { height: 0.5rem; border-radius: 1rem; background: var(--line); overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--heartwood); transition: width 0.4s; }
+
+.rings { display: block; width: 100%; height: auto; }
+.ring { fill: none; transition: stroke-width 0.6s, stroke 0.6s; }
+.ring-future { stroke: var(--line); opacity: 0.6; }
+.ring-grown { stroke: var(--heartwood); }
+.ring-today { stroke: var(--moss); }
+.ring-rest { stroke: var(--lichen); opacity: 0.5; }
+.ring-missed { stroke: var(--scar); stroke-dasharray: 3 3; }
+
+.tabs { position: fixed; z-index: 10; inset: auto 0 0; display: flex; justify-content: center; background: var(--sheet); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tabs a { flex: 1; max-width: 8.5rem; min-height: 3.75rem; display: grid; place-content: center; color: var(--lichen); text-decoration: none; font-weight: 600; }
+.tabs a[aria-current='page'] { color: var(--pine); box-shadow: inset 0 3px var(--heartwood); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

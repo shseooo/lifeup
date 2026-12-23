@@ -1,0 +1,32 @@
+.set-section {
+  display: grid;
+  gap: 0.75rem;
+}
+.set-toggle {
+  min-height: 3rem;
+  padding: 0.6rem 1.25rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--pine);
+  font-weight: 600;
+  cursor: pointer;
+}
+.set-toggle[aria-pressed='true'] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--sheet);
+}
+.set-confirm {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--sheet);
+}
+.set-file {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.25rem;
+}
